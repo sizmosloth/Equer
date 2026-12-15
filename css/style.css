@@ -1,3 +1,6 @@
+[hidden] {
+  display: none !important;
+}
 @font-face {
   font-family: "Press Start 2P";
   src: url("../fonts/PressStart2P-Regular.ttf") format("truetype");
@@ -82,11 +85,24 @@ body {
   margin-bottom: 10px;
 }
 
-#fileinput {
+#fileInput {
   display: none;
 }
 .text-mobile {
   display: none;
+}
+
+#app {
+  background-color: #e4e4e4;
+  border-radius: 32px;
+  width: 100%;
+  max-width: 1200px;
+  min-height: 90vh;
+  min-height: 90dvh;
+  padding: 32px;
+  box-shadow: 0 10px 50px rgba(255, 255, 255, 0.3);
+  display: flex;
+  gap: 40px;
 }
 
 @media (max-width: 700px) {

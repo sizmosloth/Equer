@@ -15,19 +15,22 @@
       </div>
       <div class="land-right">
         <h3>Listen to your Music here:</h3>
-        <label for="fileinput" id="dropzone"
-          >
+        <label for="fileInput" id="dropzone">
           <span class="text-desktop">Click to browse or drop your Music</span>
           <span class="text-mobile">Browse your Music</span>
-          </label
-        >
+        </label>
         <input
           type="file"
-          id="fileinput"
+          id="fileInput"
           multiple
           accept="audio/*,audio/mpeg,audio/mp3,audio/wav,.mp3,.wav,.m4a"
         />
       </div>
+    </section>
+    <section id="app" hidden>
+      <h2>Equer Player</h2>
+      <h3 id="track">No Track Selected</h3>
+      <audio id="audioplayer" controls></audio>
     </section>
     <script src="js/script.js" defer></script>
   </body>
