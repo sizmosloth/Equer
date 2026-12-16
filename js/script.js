@@ -1,3 +1,6 @@
+let playlist = [];
+let curr = 0;
+
 const ifiles = document.querySelector("#fileInput");
 const land = document.querySelector("#landing");
 const apk = document.querySelector("#app");
@@ -6,9 +9,7 @@ const track = document.querySelector("#track");
 const prev = document.querySelector("#prevbttn");
 const next = document.querySelector("#nextbttn");
 const play = document.querySelector("#playbttn");
-
-let playlist = [];
-let curr = 0;
+const queue = document.querySelector("#queue");
 
 function loadTrack(index) {
   curr = index;
@@ -29,6 +30,7 @@ ifiles.addEventListener("change", () => {
     land.hidden = true;
     apk.hidden = false;
     loadTrack(0);
+    renderQueue();
   }
 });
 
@@ -56,3 +58,18 @@ next.addEventListener("click", () => {
   let next = (curr + 1) % playlist.length;
   playTrack(next);
 });
+
+function renderQueue() {
+  queue.innerHTML = "";
+
+  for (let i = 0; i < playlist.length; i++) {
+    const li = document.createElement("li");
+    li.textContent = playlist[i].name;
+
+    li.addEventListener("click", () => {
+      playTrack(i);
+    });
+
+    queue.appendChild(li);
+  }
+}
