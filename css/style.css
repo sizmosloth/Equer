@@ -105,6 +105,15 @@ body {
   gap: 40px;
 }
 
+#dropzone:hover,
+#dropzone.drag-active {
+  background-color: #111111;
+  color: #e8e8e8;
+  border-style: solid;
+  transform: translateY(-2px);
+}
+
+
 @media (max-width: 700px) {
   body {
     padding: 18px;

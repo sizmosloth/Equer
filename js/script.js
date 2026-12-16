@@ -13,6 +13,7 @@ const queue = document.querySelector("#queue");
 const currtime = document.querySelector("#currtime");
 const durtime = document.querySelector("#durtime");
 const seekbar = document.querySelector("#seekbar");
+const dropzone = document.querySelector("#dropzone");
 
 function loadTrack(index) {
   curr = index;
@@ -50,15 +51,33 @@ function formatTime(seconds) {
   return `${min}:${sec < 10 ? "0" : ""}${sec}`;
 }
 
-ifiles.addEventListener("change", () => {
-  playlist = Array.from(ifiles.files);
-
-  if (ifiles.files.length > 0) {
+function handleFiles(files) {
+  if (files.length > 0) {
+    playlist = Array.from(files);
     land.hidden = true;
     apk.hidden = false;
     loadTrack(0);
     renderQueue();
   }
+}
+
+ifiles.addEventListener("change", () => {
+  handleFiles(ifiles.files);
+});
+
+dropzone.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  dropzone.classList.add("drag-active");
+});
+
+dropzone.addEventListener("dragleave", () => {
+  dropzone.classList.remove("drag-active");
+});
+
+dropzone.addEventListener("drop", (e) => {
+  e.preventDefault();
+  handleFiles(e.dataTransfer.files);
+  dropzone.classList.remove("drag-active");
 });
 
 aud.addEventListener("ended", () => {
