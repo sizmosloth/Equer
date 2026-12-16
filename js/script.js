@@ -10,6 +10,9 @@ const prev = document.querySelector("#prevbttn");
 const next = document.querySelector("#nextbttn");
 const play = document.querySelector("#playbttn");
 const queue = document.querySelector("#queue");
+const currtime = document.querySelector("#currtime");
+const durtime = document.querySelector("#durtime");
+const seekbar = document.querySelector("#seekbar");
 
 function loadTrack(index) {
   curr = index;
@@ -21,6 +24,30 @@ function playTrack(index) {
   loadTrack(index);
   aud.play();
   play.textContent = "Pause";
+}
+
+function renderQueue() {
+  queue.innerHTML = "";
+
+  for (let i = 0; i < playlist.length; i++) {
+    const li = document.createElement("li");
+    li.textContent = playlist[i].name;
+
+    li.addEventListener("click", () => {
+      playTrack(i);
+    });
+
+    queue.appendChild(li);
+  }
+}
+
+function formatTime(seconds) {
+  if (isNaN(seconds)) {
+    return "0:00";
+  }
+  const min = Math.floor(seconds / 60);
+  const sec = Math.floor(seconds % 60);
+  return `${min}:${sec < 10 ? "0" : ""}${sec}`;
 }
 
 ifiles.addEventListener("change", () => {
@@ -59,17 +86,16 @@ next.addEventListener("click", () => {
   playTrack(next);
 });
 
-function renderQueue() {
-  queue.innerHTML = "";
+aud.addEventListener("loadedmetadata", () => {
+  seekbar.max = aud.duration;
+  durtime.textContent = formatTime(aud.duration);
+});
 
-  for (let i = 0; i < playlist.length; i++) {
-    const li = document.createElement("li");
-    li.textContent = playlist[i].name;
+aud.addEventListener("timeupdate", () => {
+  seekbar.value = aud.currentTime;
+  currtime.textContent = formatTime(aud.currentTime);
+});
 
-    li.addEventListener("click", () => {
-      playTrack(i);
-    });
-
-    queue.appendChild(li);
-  }
-}
+seekbar.addEventListener("input", () => {
+  aud.currentTime = seekbar.value;
+});

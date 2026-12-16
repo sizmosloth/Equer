@@ -30,7 +30,12 @@
     <section id="app" hidden>
       <h2>Equer Player</h2>
       <h3 id="track">No Track Selected</h3>
-      <audio id="audioplayer" ></audio>
+      <audio id="audioplayer"></audio>
+      <div class="timeline">
+        <span id="currtime">0:00</span>
+        <input type="range" id="seekbar" value="0" min="0" step="1" />
+        <span id="durtime">0:00</span>
+      </div>
       <div class="controls">
         <button id="prevbttn">Prev</button>
         <button id="playbttn">Play</button>
